@@ -82,5 +82,5 @@ int main() {
     pVehicle = nullptr;
 
     cout << "Program ending...\n";
-6    return 0;
+    return 0;
 }
