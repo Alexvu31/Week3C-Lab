@@ -1,86 +1,26 @@
-#include <iostream>
-using namespace std;
+#include "Vehicle.h"
 
-class Vehicle {
-    int doors;
-    int wheels;
+void CreateVehicle(Vehicle & v, int w = 4, int d = 2) {
+    v.setWheels(w);
+    v.setDoors(d);
+}
 
-public:
-    // Default constructor
-    Vehicle() : doors(0), wheels(0) {
-        cout << "Default constructor called (doors=0, wheels=0)\n";
-    }
+int main(int argc, char** argv) {
+    Vehicle original;              // Default constructor
+    Vehicle copy(original);        // Copy by reference
+    Vehicle secondCopy(&original); // Copy by pointer
 
-    // Parameterized constructor
-    Vehicle(int d, int w) : doors(d), wheels(w) {
-        cout << "Parameterized constructor called (doors=" << doors
-            << ", wheels=" << wheels << ")\n";
-    }
+    copy.printVehicle();
 
-    // Destructor
-    ~Vehicle() {
-        cout << "Destroying vehicle (doors=" << doors
-            << ", wheels=" << wheels << ")\n";
-    }
+    CreateVehicle(copy, 2);   // Wheels = 2, doors = default (2)
+    copy.printVehicle();
 
-    // Display function
-    void display() const {
-        cout << "Vehicle has " << doors << " doors and "
-            << wheels << " wheels.\n";
-    }
-};
+    CreateVehicle(copy, 2, 3); // Wheels = 2, doors = 3
+    copy.printVehicle();
 
-int main() {
-    Vehicle v1;          // Default constructor
-    Vehicle v2(2, 4);    // Parameterized constructor
+    copy = secondCopy;  // Assignment operator
+    copy.printVehicle();
 
-    cout << "Size of v1: " << sizeof(v1) << " bytes\n";
-    cout << "Size of v2: " << sizeof(v2) << " bytes\n";
-
-    Vehicle* pVehicle = nullptr;
-    char choice;
-
-    do {
-        int userDoors, userWheels;
-
-        cout << "\nEnter number of doors (>0): ";
-        cin >> userDoors;
-        while (userDoors <= 0) {
-            cout << "Invalid. Enter number of doors (>0): ";
-            cin >> userDoors;
-        }
-
-        cout << "Enter number of wheels (>0): ";
-        cin >> userWheels;
-        while (userWheels <= 0) {
-            cout << "Invalid. Enter number of wheels (>0): ";
-            cin >> userWheels;
-        }
-
-        // Delete old object before creating a new one
-        if (pVehicle != nullptr) {
-            delete pVehicle;
-            pVehicle = nullptr;
-        }
-
-        // Create dynamically
-        pVehicle = new Vehicle(userDoors, userWheels);
-
-        // Show vehicle data
-        if (pVehicle != nullptr) {
-            pVehicle->display();
-            cout << "Size of pointer pVehicle: " << sizeof(pVehicle) << " bytes\n";
-        }
-
-        cout << "Do you want to create another vehicle? (y/n): ";
-        cin >> choice;
-
-    } while (choice == 'y' || choice == 'Y');
-
-    // Clean up before exiting
-    delete pVehicle;
-    pVehicle = nullptr;
-
-    cout << "Program ending...\n";
     return 0;
 }
+
