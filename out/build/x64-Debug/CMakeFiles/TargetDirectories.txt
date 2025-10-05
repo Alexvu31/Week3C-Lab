@@ -1,0 +1,3 @@
+C:/Users/AlexV/source/repos/Week3C-Lab/Week3C-Lab/out/build/x64-Debug/CMakeFiles/Lab4.dir
+C:/Users/AlexV/source/repos/Week3C-Lab/Week3C-Lab/out/build/x64-Debug/CMakeFiles/edit_cache.dir
+C:/Users/AlexV/source/repos/Week3C-Lab/Week3C-Lab/out/build/x64-Debug/CMakeFiles/rebuild_cache.dir
