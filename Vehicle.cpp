@@ -1,30 +1,35 @@
 #include "Vehicle.h"
 
 // Default constructor
-Vehicle::Vehicle() : wheels(4), doors(2) {
-    std::cout << "Default constructor called.\n";
+Vehicle::Vehicle() : doors(0), wheels(0) {
+    cout << "Default constructor called (doors=0, wheels=0)\n";
 }
 
 // Parameterized constructor
-Vehicle::Vehicle(int w, int d) : wheels(w), doors(d) {
-    std::cout << "Parameterized constructor called.\n";
+Vehicle::Vehicle(int d, int w) : doors(d), wheels(w) {
+    cout << "Parameterized constructor called (doors=" << doors
+        << ", wheels=" << wheels << ")\n";
 }
 
-// Copy constructor (by reference)
-Vehicle::Vehicle(const Vehicle& other)
-    : doors(other.doors), wheels(other.wheels) {
-    std::cout << "Copy constructor (by reference) called.\n";
+// Copy constructor by reference
+Vehicle::Vehicle(const Vehicle& other) : doors(other.doors), wheels(other.wheels) {
+    cout << "Copy constructor (by reference) called.\n";
 }
 
-// Copy constructor (by pointer)
-Vehicle::Vehicle(const Vehicle* other)
-    : Vehicle(*other) { // reuse reference version
-    std::cout << "Copy constructor (by pointer) called.\n";
+// Copy constructor by pointer
+Vehicle::Vehicle(const Vehicle* other) : Vehicle(*other) {
+    cout << "Copy constructor (by pointer) called.\n";
 }
 
 // Destructor
 Vehicle::~Vehicle() {
-    std::cout << "Destructor called.\n";
+    cout << "Destroying vehicle (doors=" << doors
+        << ", wheels=" << wheels << ")\n";
+}
+
+// Print function
+void Vehicle::printVehicle() const {
+    cout << "Vehicle has " << doors << " doors and " << wheels << " wheels.\n";
 }
 
 // Getters
@@ -34,8 +39,3 @@ int Vehicle::getWheels() const { return wheels; }
 // Setters
 void Vehicle::setDoors(int d) { doors = d; }
 void Vehicle::setWheels(int w) { wheels = w; }
-
-// Print method
-void Vehicle::printVehicle() const {
-    std::cout << "Vehicle has " << wheels << " wheels and " << doors << " doors.\n";
-}
