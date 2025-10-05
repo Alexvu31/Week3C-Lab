@@ -1,6 +1,7 @@
+
 #include "Vehicle.h"
 
-void CreateVehicle(Vehicle & v, int w = 4, int d = 2) {
+void CreateVehicle(Vehicle& v, int w = 4, int d = 2) {
     v.setWheels(w);
     v.setDoors(d);
 }
@@ -23,4 +24,3 @@ int main(int argc, char** argv) {
 
     return 0;
 }
-
